@@ -815,6 +815,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mic svg{width:22px; height:22px}
 .sa-note{margin:6px 0 10px; padding:8px 12px; border-radius:10px; background:rgba(255,255,255,.7); border:1px dashed #9aa08a; font-size:12.5px; line-height:1.5; color:#45483C}
 .lp-copy{margin:0; font-size:13px; color:var(--ink-2)}
+
+.shelf .launch.on{background:rgba(255,255,255,.18)}
+.lscrim{position:absolute; inset:0; z-index:80}
+.lpop{position:absolute; left:10px; bottom:50px; width:min(400px, calc(100% - 20px)); max-height:calc(100% - 70px); overflow:auto; z-index:81; background:rgba(242,244,248,.98); border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.35); padding:10px 10px 12px; color:#1f1f1f; font-family:Roboto,"Noto Sans KR",var(--sans)}
+.lsearch{display:flex; align-items:center; gap:8px; background:#fff; border-radius:999px; padding:8px 12px; font-size:12.5px; color:#5f6368}
+.lsearch .g{font-weight:700; color:#4285f4; font-size:14px}.lsearch .lens svg{width:16px;height:16px;color:#4285f4}
+.lcont{margin:10px 2px 4px}.lh{font-size:11px; color:#5f6368; display:flex; margin-bottom:6px}
+.lcard{display:flex; gap:10px; align-items:center; background:#fff; border-radius:12px; padding:8px 10px; font-size:10.5px; color:#444; line-height:1.4}
+.lthumb{width:40px; height:30px; border-radius:6px; background:#dfe3ea; flex:none}
+.lok{border:1px solid #c4c7c5; background:#fff; border-radius:999px; padding:4px 10px; font:inherit; font-size:10.5px}
+.lgrid{display:grid; grid-template-columns:repeat(5,1fr); gap:6px 2px; margin-top:8px}
+.lapp{border:0; background:transparent; border-radius:12px; padding:8px 2px 6px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; font:inherit}
+.lapp:hover{background:rgba(26,115,232,.08)}.lapp.hl{background:#cfe3ff}
+.lapp small{font-size:10.5px; color:#1f1f1f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:64px}
+.lic{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; box-shadow:0 1px 2px rgba(0,0,0,.15)}.lic svg{width:18px; height:18px}
+.lic.ct{border-radius:9px; overflow:hidden; box-shadow:none}.lic.ct svg{width:34px; height:34px}
+.setw .setb{display:flex; height:100%; min-height:0; background:#f3f5f8; font-family:Roboto,"Noto Sans KR",var(--sans); color:#1f1f1f}
+.setnav{width:168px; flex:none; padding:10px 8px; border-right:1px solid #e3e6ea; overflow:auto}
+.setnav h2{font-weight:400; font-size:17px; margin:4px 10px 12px}
+.sn{padding:6px 10px; border-radius:999px; font-size:11px; line-height:1.25; margin-bottom:2px}.sn b{display:block; font-weight:500}.sn small{color:#5f6368; font-size:9.5px}.sn.on{background:#d3e3fd}
+.setmain{flex:1; min-width:0; overflow:auto; padding:10px 14px 14px}
+.setsearch{display:flex; align-items:center; gap:8px; background:#fff; border-radius:999px; padding:7px 12px; font-size:12px; color:#5f6368; max-width:320px; margin:0 auto 10px}.setsearch svg{width:15px;height:15px}
+.setmain h3{font-weight:400; font-size:12.5px; margin:0 0 6px; color:#1f1f1f}
+.setcard{background:#fff; border-radius:12px; overflow:hidden}
+.setrow{display:flex; align-items:center; gap:10px; padding:9px 14px; border-bottom:1px solid #eceff3; font-size:11.5px; line-height:1.3}
+.setrow.head{padding:12px 14px}.setrow.head b{font-size:15px; font-weight:500}
+.setrow b{font-weight:500}.setrow small{display:block; color:#5f6368; font-size:10px}
+.clogo{width:26px; height:26px; border-radius:50%; background:conic-gradient(#ea4335 0 33%,#fbbc04 0 66%,#34a853 0); position:relative}.clogo::after{content:""; position:absolute; inset:7px; border-radius:50%; background:#4285f4; box-shadow:0 0 0 2px #fff}
+.rot svg,.dot{width:16px; height:16px; color:#5f6368}.dot{border-radius:50%; border:2px solid #9aa0a6; box-sizing:border-box}
+.ver{background:#bfe1ff; padding:2px 6px; border-radius:4px; font-weight:500}
+.setrow .pill{border:1px solid #c4c7c5; background:#fff; border-radius:999px; padding:5px 12px; font:inherit; font-size:11px; color:#1f1f1f}
+.setrow .ext{color:#5f6368}.setrow.mng{background:#f1f3f4}
+.setnote{margin:10px 2px 0; font-size:11.5px; line-height:1.5; color:#a3401f; font-family:var(--display)}
+.appic.ctic{background:transparent!important; overflow:hidden; border-radius:5px}.appic.ctic svg{width:100%; height:100%}
+.cap-bar .lc{font-style:italic; font-size:.92em; opacity:.85}
 .adm-entry{display:flex; align-items:center; gap:16px; background:#111; color:#fff; border:2px solid #111; box-shadow:5px 5px 0 #a3401f; border-radius:18px; padding:16px 20px; text-decoration:none; margin:-4px 0 8px}
 .adm-entry:hover{transform:translate(-1px,-1px); box-shadow:7px 7px 0 #a3401f}
 .adm-entry b{display:block; font-size:19px; margin-bottom:2px}.adm-entry small{display:block; font-size:13.5px; color:#f4e3c3; line-height:1.5}
@@ -972,8 +1007,8 @@ const init=()=>({
  roster:[], res:[], cap:{mine:false,allow:false,tr:false},
  prefs:{dur:40,view:'explore'},
  sess:null, joined:{}, act:{}, viewing:null, lines:[],
- t:{page:'home',menu:null,dlg:null,win:'ct',btab:'t1'},
- me:{win:'browser',btab:'newtab',ctOpen:false,view:'home',res:null,nav:{},blocked:null,cap:false,lang:'ko',size:0,top:false,light:false,ws:{planet:'',note:''},quiz:{},code:'',codeErr:'',tabsMenu:false},
+ t:{page:'home',menu:null,dlg:null,win:'ct',btab:'t1',launcher:false},
+ me:{launcher:false,win:'browser',btab:'newtab',ctOpen:false,view:'home',res:null,nav:{},blocked:null,cap:false,lang:'ko',size:0,top:false,light:false,ws:{planet:'',note:''},quiz:{},code:'',codeErr:'',tabsMenu:false},
  toasts:{t:[],s:[]}, remoteRoster:true, sayIdx:0,
 });
 let S=init();
@@ -1047,7 +1082,7 @@ const A={
  menu(m){ up(s=>{ s.t.menu=s.t.menu===m?null:m; }); },
  resetSetup(){ up(s=>{ s.roster=[]; s.res=[]; s.cap={mine:false,allow:false,tr:false}; s.prefs={dur:40,view:'explore'}; }); toast('t','세션 설정을 재설정했습니다'); },
  dlg(d){ up(s=>{ s.t.dlg=d; s.t.menu=null; }); },
- tWin(w){ up(s=>{ s.t.win=w; }); },
+ tWin(w){ up(s=>{ s.t.win=w; s.t.launcher=false; }); },
  tTab(k){ up(s=>{ s.t.btab=k; }); },
  addStudents(ids){
   const fresh=ids.filter(id=>!S.roster.includes(id));
@@ -1102,7 +1137,8 @@ const A={
   toast('t',auto?'세션 시간이 끝나 자동으로 종료되었습니다':'세션을 종료했습니다');
   if(had) leaveMe('수업 세션이 종료되었습니다. 기기를 평소처럼 사용할 수 있어요');
  },
- meWin(w){ up(s=>{ s.me.tabsMenu=false; if(w==='ct'){ s.me.ctOpen=true; s.me.win='ct'; } else if(!(focusOn()&&s.joined.me)) s.me.win='browser'; }); },
+ meWin(w){ up(s=>{ s.me.tabsMenu=false; s.me.launcher=false; if(w==='ct'){ s.me.ctOpen=true; s.me.win='ct'; } else if(!(focusOn()&&s.joined.me)) s.me.win=(w==='settings'?'settings':'browser'); }); },
+ launch(side,v){ up(s=>{ (side==='t'?s.t:s.me).launcher=v; }); },
  meClose(){ up(s=>{ if(focusOn()&&s.joined.me) return; s.me.win='browser'; s.me.tabsMenu=false; if(!s.joined.me) s.me.ctOpen=false; }); },
  meBtab(k){ up(s=>{ s.me.btab=k; }); },
  meOpen(id){ up(s=>{ s.me.res=id; s.me.view='page'; s.me.blocked=null; s.me.tabsMenu=false; }); },
@@ -1149,9 +1185,43 @@ const FAV={worksheet:['#E8710A','personfill'],quiz:['#E8710A','personfill'],spac
 const Fav=({r,k,u})=>{ const kind=k||(r&&r.kind), url=u||(r&&r.url)||'', f=FAV[kind]; return html`<span class="fav" style=${{background:f?f[0]:'#5F6B7A'}}>${f?html`<${Ic} n=${f[1]}/>`:(host(url).replace(/^www\./,'')[0]||'?').toUpperCase()}</span>`; };
 const Toasts=({side,hi})=>html`<div class=${'toasts'+(hi?' hi':'')} role="status" aria-live="polite">${S.toasts[side].map(t=>html`<div class="toast" key=${t.id}><span>${t.text}</span>${t.action&&html`<button onClick=${t.action.fn}>${t.action.label}</button>`}</div>`)}</div>`;
 const CTSVG="<svg viewBox='0 0 48 48' aria-hidden='true'><rect width='48' height='48' rx='10' fill='#CFE3FF'/><circle cx='24' cy='24' r='17' fill='#8A4FD3'/><rect x='13' y='15' width='22' height='15' rx='2.5' fill='#fff'/><rect x='16' y='18' width='9' height='2' rx='1' fill='#8A4FD3'/><rect x='16' y='22' width='6' height='2' rx='1' fill='#8A4FD3'/><circle cx='29' cy='23' r='2.4' fill='#8A4FD3'/><path d='M25.5 29.5c0-2 1.6-3.4 3.5-3.4s3.5 1.4 3.5 3.4z' fill='#8A4FD3'/><rect x='22' y='31' width='4' height='3' fill='#fff'/><rect x='18' y='33.5' width='12' height='2' rx='1' fill='#fff'/></svg>";
-function Shelf({apps,extra}){
+
+const LAPPS=[['설정','gear','#5F6368','#fff','settings'],['파일','grid','#1A73E8','#fff',null],['Play 스토어','play','#fff','#34A853',null],['살펴보기','book','#1A73E8','#fff',null],['Chrome 캔버스','contrast','#EA4335','#fff',null],
+ ['수업 도구',null,null,null,'ct'],['메모','textsize','#1A73E8','#fff',null],['Chrome','globe','#fff','#1A73E8','browser'],['Google Chat','send','#fff','#188038',null],['카메라','eye','#fff','#1A73E8',null],
+ ['녹음기','sensors','#fff','#EA4335',null],['갤러리','square','#A142F4','#fff',null],['스크린캐스트','playcircle','#fff','#12B5CB',null],['인쇄 작업','minus','#fff','#5F6368',null],['계산기','check','#fff','#1A73E8',null]];
+function Launcher({side}){
+ const go=k=>{ if(!k){ A.launch(side,false); return; } if(side==='t'){ A.tWin(k==='ct'?'ct':k); } else { A.meWin(k); } };
+ return html`<div class="lpop" role="dialog" aria-label="런처">
+  <div class="lsearch"><span class="g">G</span><span>이미지, 파일, 앱 등 검색</span><span class="grow"></span><span class="lens"><${Ic} n="search"/></span></div>
+  <div class="lcont"><div class="lh">중단한 위치에서 계속하기 <span class="grow"></span>⌃</div><div class="lcard"><div class="lthumb"></div><div>이전에 중단한 부분부터 계속할 수 있도록 추천 항목이 표시됩니다. 추천 항목을 삭제하려면 마우스 오른쪽 버튼을 클릭하세요.</div><button class="lok">확인</button></div></div>
+  <div class="lgrid">${LAPPS.map(([n,ic,bg,fg,k])=>html`<button class=${'lapp'+(k==='ct'?' hl':'')} onClick=${()=>go(k)} title=${n}>${k==='ct'?html`<span class="lic ct" dangerouslySetInnerHTML=${{__html:CTSVG}}></span>`:html`<span class="lic" style=${{background:bg,color:fg}}><${Ic} n=${ic}/></span>`}<small>${n}</small></button>`)}</div>
+ </div>`;
+}
+const SET_NAV=[['네트워크','Yonggang-WiFi'],['블루투스','사용'],['연결된 기기','휴대전화 허브, Quick Share'],['계정','senedu.kr'],['기기','키보드, 터치패드, 인쇄'],['배경화면 및 스타일','어두운 테마, 화면 보호기'],['개인 정보 보호 및 보안','잠금 화면, 설정'],['앱','알림, Google Play'],['접근성','스크린 리더, 확대'],['시스템 환경설정','스토리지, 전원, 언어'],['ChromeOS 정보','업데이트, 도움말']];
+function SettingsWin({side}){
+ const close=()=>side==='t'?A.tWin('browser'):A.meWin('browser');
+ const who=side==='t'?'내 Chromebook':'내 디벗';
+ return html`<div class="win setw"><div class="win-t"><span class="appic" style="background:#5F6368;color:#fff"><${Ic} n="gear"/></span><span class="ttl">설정</span><div class="wb"><button aria-label="최소화" onClick=${close}><${Ic} n="minus"/></button><button aria-label="최대화" tabindex="-1"><${Ic} n="square"/></button><button aria-label="닫기" onClick=${close}><${Ic} n="x"/></button></div></div>
+  <div class="setb">
+   <aside class="setnav"><h2>설정</h2>${SET_NAV.map(([a,b],i)=>html`<div class=${'sn'+(i===SET_NAV.length-1?' on':'')}><b>${a}</b><small>${b}</small></div>`)}</aside>
+   <main class="setmain">
+    <div class="setsearch"><${Ic} n="search"/><span>설정 검색</span></div>
+    <h3>ChromeOS 정보</h3>
+    <div class="setcard">
+     <div class="setrow head"><span class="clogo"></span><b>ChromeOS</b></div>
+     <div class="setrow"><span class="rot"><${Ic} n="swap"/></span><span class="ver">버전 138.0.7204.178(공식 빌드) (64비트)</span><span class="grow"></span><button class="pill">업데이트 확인</button></div>
+     ${[['새로운 기능 알아보기','자동 업데이트를 통해 최신 기능을 사용할 수 있습니다. 최신 업데이트의 주요 정보를 살펴보세요.'],['도움말 보기','도움말 보기 또는 기기 지원 찾기'],['의견 보내기','의견 공유 또는 문제 신고'],['진단','배터리, CPU, 메모리, 연결 등을 테스트합니다.'],['펌웨어 업데이트','펌웨어가 최신 버전입니다.']].map(([a,b])=>html`<div class="setrow"><span class="dot"></span><span><b>${a}</b><small>${b}</small></span><span class="grow"></span><span class="ext">↗</span></div>`)}
+     <div class="setrow"><span class="dot"></span><b>추가 세부정보</b><span class="grow"></span><span>›</span></div>
+     <div class="setrow mng"><span class="dot"></span><b>${who}은(는) senedu.kr에서 관리합니다</b><span class="grow"></span><span class="ext">↗</span></div>
+    </div>
+    <p class="setnote">연결 전 확인!! <b>버전 137 이상</b>이고 <b>senedu.kr에서 관리</b>한다고 나오면 수업 도구를 쓸 수 있어요. 런처(○) › 설정 › ChromeOS 정보에서 봐요.</p>
+   </main>
+  </div></div>`;
+}
+function Shelf({apps,extra,side}){
+ const lo=side?(side==='t'?S.t:S.me).launcher:false;
  return html`<div class="shelf">
-  <button class="launch" aria-label="런처" tabindex="-1"><i></i></button>
+  <button class=${'launch'+(lo?' on':'')} aria-label="런처" onClick=${side?()=>A.launch(side,!lo):undefined}><i></i></button>
   <div class="apps">${apps.map(a=>html`<button class=${'app'+(a.open?' open':'')+(a.act?' act':'')+(a.ct?' ctapp':'')} aria-label=${a.label} title=${a.label} onClick=${a.on}>${a.ct?html`<span class="ic ct" dangerouslySetInnerHTML=${{__html:CTSVG}}></span>`:html`<span class="ic" style=${{background:a.bg,color:a.fg}}><${Ic} n=${a.icon}/></span>`}</button>`)}</div>
   <div class="tray">${extra}<span class="pill2"><${Ic} n="wifi"/><${Ic} n="batt"/><span>${clock(S.now)}</span></span></div>
  </div>`;
@@ -1171,7 +1241,7 @@ function CapBox({who}){
  const m=S.me, lang=S.cap.tr?m.lang:'ko';
  const untrans=lang!=='ko'&&lines.some(l=>!l[lang]);
  return html`<div class=${'cap s'+m.size+(m.top?' top':'')+(m.light?' light':'')}>
-  <div class="cap-bar"><${Ic} n="subtitles"/><span>실시간 자막</span><span class="grow"></span>
+  <div class="cap-bar"><span class="lc">Live Caption</span><span class="grow"></span>
    ${S.cap.tr&&html`<label style="display:flex;align-items:center;gap:4px"><${Ic} n="translate"/><select aria-label="번역 언어" value=${lang} onChange=${e=>A.meLang(e.target.value)}>${LANGS.map(([v,l])=>html`<option value=${v}>${l}</option>`)}</select></label>`}
    <button class="ib" title="글자 크기" aria-label="글자 크기 바꾸기" onClick=${A.meSize}><${Ic} n="textsize"/></button>
    <button class="ib" title="위치 바꾸기" aria-label="자막 위치 바꾸기" onClick=${A.meTop}><${Ic} n="swap"/></button>
@@ -1285,7 +1355,7 @@ const PauseScreen=()=>html`<div class="paused" role="alert"><div class="pcard">
 const WatchPill=({cd,lift})=>cd>0
  ?html`<div class=${'sa-watch'+(lift?' lift':'')} role="status"><span class="n">${cd}</span><span>${TEACHER}님이 곧 내 화면을 봅니다</span></div>`
  :html`<div class=${'sa-watch'+(lift?' lift':'')} role="status"><${Ic} n="eye"/><span>${TEACHER}님이 내 화면을 보고 있습니다.</span></div>`;
-const ctTitle=()=>html`<span class="appic"><${Ic} n="app"/></span><span class="ttl">수업 도구</span>`;
+const ctTitle=()=>html`<span class="appic ctic" dangerouslySetInnerHTML=${{__html:CTSVG}}></span><span class="ttl">수업 도구</span>`;
 
 function StudentScreen({mirror}){
  const m=S.me, joined=!!(S.sess&&S.joined.me), focus=joined&&focusOn(), pz=joined&&paused();
@@ -1296,18 +1366,21 @@ function StudentScreen({mirror}){
  const apps=[
   {label:'브라우저',icon:'globe',bg:'#FFFFFF',fg:'#1A73E8',open:true,act:!ctShown,on:()=>A.meWin('browser')},
   {label:'수업 도구',ct:true,open:m.ctOpen,act:ctShown,on:()=>A.meWin('ct')},
+  ...(m.win==='settings'?[{label:'설정',icon:'gear',bg:'#5F6368',fg:'#FFFFFF',open:true,act:true,on:()=>A.meWin('settings')}]:[]),
  ];
  return html`<div class="scr" inert=${mirror?true:undefined}>
   <div class=${'desk'+(focus?' full':'')}>
    ${ctShown?html`<div class=${'win'+(focus?' max':'')}>
      ${!focus&&html`<div class="win-t g">${ctTitle()}<div class="wb"><button aria-label="최소화" onClick=${A.meClose}><${Ic} n="minus"/></button><button aria-label="최대화" tabindex="-1"><${Ic} n="square"/></button><button aria-label="닫기" onClick=${A.meClose}><${Ic} n="x"/></button></div></div>`}
      <div class="win-b">${joined?html`<${StudentApp}/>`:html`<${JoinView}/>`}</div></div>`
+   :m.win==='settings'?html`<${SettingsWin} side="me"/>`
    :html`<div class="win">
      <div class="tabs" role="tablist">${BTABS.map(t=>html`<button class="tab" role="tab" aria-selected=${t.key===m.btab} onClick=${()=>A.meBtab(t.key)}><${Ic} n=${t.kind==='newtab'?'search':t.kind==='game'?'grid':'play'}/><span>${t.title}</span></button>`)}</div>
      <div class="omni"><button class="ib" aria-label="뒤로" tabindex="-1"><${Ic} n="arrowl"/></button><div class="url"><${Ic} n="globe"/><span>${b.url||'검색어 또는 URL 입력'}</span></div></div>
      <div class="page"><${PageMock} kind=${b.kind} title=${b.title} url=${b.url}/></div></div>`}
   </div>
-  ${!focus&&html`<${Shelf} apps=${apps} extra=${joined&&html`<span class="pill2 hide-s"><${Ic} n="timer"/>${minsLeft()}분 남음</span>`}/>`}
+  ${!focus&&html`<${Shelf} side=${mirror?undefined:'me'} apps=${apps} extra=${joined&&html`<span class="pill2 hide-s"><${Ic} n="timer"/>${minsLeft()}분 남음</span>`}/>`}
+  ${!mirror&&!focus&&m.launcher&&html`<div class="lscrim" onClick=${()=>A.launch('me',false)}></div><${Launcher} side="me"/>`}
   ${joined&&S.cap.allow&&m.cap&&html`<${CapBox} who="s"/>`}
   ${pz&&html`<${PauseScreen}/>`}
   ${watching&&html`<${WatchPill} cd=${cd} lift=${!!(joined&&S.cap.allow&&m.cap&&!m.top)}/>`}
@@ -1496,7 +1569,7 @@ const DlgDisplay=()=>html`<${Dim} label="교실 디스플레이 연결"><h3>교�
 function CodeWin(){
  const code=S.sess.code;
  return html`<div class="codewin" role="dialog" aria-label="참여 코드">
-  <div class="win-t"><span class="appic"><${Ic} n="app"/></span><span class="ttl">수업 도구 - 참여 코드</span><div class="wb"><button aria-label="최소화" onClick=${()=>A.dlg(null)}><${Ic} n="minus"/></button><button aria-label="최대화" tabindex="-1"><${Ic} n="square"/></button><button aria-label="닫기" onClick=${()=>A.dlg(null)}><${Ic} n="x"/></button></div></div>
+  <div class="win-t"><span class="appic ctic" dangerouslySetInnerHTML=${{__html:CTSVG}}></span><span class="ttl">수업 도구 - 참여 코드</span><div class="wb"><button aria-label="최소화" onClick=${()=>A.dlg(null)}><${Ic} n="minus"/></button><button aria-label="최대화" tabindex="-1"><${Ic} n="square"/></button><button aria-label="닫기" onClick=${()=>A.dlg(null)}><${Ic} n="x"/></button></div></div>
   <div class="codebody"><p>수업 도구를 열고 다음 코드를 입력하세요</p>
    <div class="codetiles">${code.split('').map((c,i)=>html`${i===3?html`<i class="sp"></i>`:null}<i>${c}</i>`)}</div>
   </div>
@@ -1505,7 +1578,7 @@ function CodeWin(){
 function ViewerWin(){
  const v=S.viewing, a=actOf(v.id), cd=3-Math.floor((S.now-v.since)/1000), name=full(v.id);
  return html`<div class="vwin" role="dialog" aria-label=${name+'님의 화면'}>
-  <div class="win-t"><span class="appic"><${Ic} n="app"/></span><span class="ttl">수업 도구 - ${name}님의 화면</span><div class="wb"><button aria-label="최소화" onClick=${A.unwatch}><${Ic} n="minus"/></button><button aria-label="최대화" tabindex="-1"><${Ic} n="square"/></button><button aria-label="화면 보기 닫기" onClick=${A.unwatch}><${Ic} n="x"/></button></div></div>
+  <div class="win-t"><span class="appic ctic" dangerouslySetInnerHTML=${{__html:CTSVG}}></span><span class="ttl">수업 도구 - ${name}님의 화면</span><div class="wb"><button aria-label="최소화" onClick=${A.unwatch}><${Ic} n="minus"/></button><button aria-label="최대화" tabindex="-1"><${Ic} n="square"/></button><button aria-label="화면 보기 닫기" onClick=${A.unwatch}><${Ic} n="x"/></button></div></div>
   <div class="vbody">
    <div class="vpill"><${Ic} n="eye"/><span>${!a?`${name}님이 세션에 없습니다`:cd>0?`${name}님의 화면에 연결하는 중…`:`${name}님의 화면을 보는 중`}</span></div>
    ${!a?null:cd>0?html`<div class="waitbox"><div class="n">${cd}</div><small>학생 기기에 알림이 표시된 뒤 화면이 보입니다</small></div>`
@@ -1528,16 +1601,18 @@ function TeacherApp(){
 }
 function TeacherScreen(){
  const t=S.t, sess=S.sess, cur=CAT.tab.find(x=>x.key===t.btab)||CAT.tab[0], viewing=!!(S.viewing&&sess);
- const apps=[{label:'브라우저',icon:'globe',bg:'#FFFFFF',fg:'#1A73E8',open:true,act:t.win==='browser'&&!viewing,on:()=>A.tWin('browser')},{label:'수업 도구',ct:true,open:true,act:t.win==='ct'||viewing,on:()=>A.tWin('ct')}];
+ const apps=[{label:'브라우저',icon:'globe',bg:'#FFFFFF',fg:'#1A73E8',open:true,act:t.win==='browser'&&!viewing,on:()=>A.tWin('browser')},{label:'수업 도구',ct:true,open:true,act:t.win==='ct'||viewing,on:()=>A.tWin('ct')},...(t.win==='settings'?[{label:'설정',icon:'gear',bg:'#5F6368',fg:'#FFFFFF',open:true,act:true,on:()=>A.tWin('settings')}]:[])];
  return html`<div class="scr">
   <div class="desk">
    ${t.win==='ct'?html`<div class="win"><div class="win-t">${ctTitle()}<div class="wb"><button aria-label="최소화" onClick=${()=>A.tWin('browser')}><${Ic} n="minus"/></button><button aria-label="최대화" tabindex="-1"><${Ic} n="square"/></button></div></div><div class="win-b"><${TeacherApp}/></div></div>`
+   :t.win==='settings'?html`<${SettingsWin} side="t"/>`
    :html`<div class="win"><div class="tabs" role="tablist">${CAT.tab.map(x=>html`<button class="tab" role="tab" aria-selected=${x.key===cur.key} onClick=${()=>A.tTab(x.key)}><${Ic} n=${x.kind==='video'?'play':x.kind==='table'?'grid':'globe'}/><span>${x.title}</span></button>`)}</div>
     <div class="omni"><button class="ib" tabindex="-1" aria-label="뒤로"><${Ic} n="arrowl"/></button><div class="url"><${Ic} n="globe"/><span>${cur.url}</span></div></div>
     <div class="page"><${PageMock} kind=${cur.kind} title=${cur.title} url=${cur.url}/></div></div>`}
    ${viewing&&html`<div class="win" style="z-index:5"><${ViewerWin}/></div>`}
   </div>
-  <${Shelf} apps=${apps} extra=${sess&&html`<span class="pill2 hide-s"><${Ic} n="sensors"/>${minsLeft()}분 남음</span>`}/>
+  <${Shelf} side="t" apps=${apps} extra=${sess&&html`<span class="pill2 hide-s"><${Ic} n="sensors"/>${minsLeft()}분 남음</span>`}/>
+  ${t.launcher&&html`<div class="lscrim" onClick=${()=>A.launch('t',false)}></div><${Launcher} side="t"/>`}
   ${S.cap.mine&&html`<${CapBox} who="t"/>`}
   <${Toasts} side="t"/>
  </div>`;
@@ -1579,7 +1654,8 @@ const FEATS=[
  ['학생 뷰: 탐색 · 집중 · 잠금','세 가지 중 하나를 골라 학생 기기의 사용 범위를 바꾸기','집중이면 수업 도구가 전체 화면으로 고정, 잠금이면 기기를 쓸 수 없음'],
  ['리소스 · 탐색 설정','클래스룸 과제·탭·링크를 공유하고 리소스마다 탐색 범위와 외부 링크 허용 설정','공유된 탭을 열어 보고, 허용 범위 밖 링크는 안내 메시지와 함께 막힘'],
  ['학생 화면 보기','학생 목록에서 지금 보는 탭을 확인하고 화면을 새 창으로 보기','3초 뒤 ‘…님이 내 화면을 보고 있습니다.’ 표시'],
- ['자막 및 번역','내 화면 자막, 학생 자막·번역 허용, 말하기','실시간 자막을 켜고 언어·글자 크기·위치·배경색 바꾸기'],
+ ['자막 및 번역','내 화면 자막, 학생 자막·번역 허용, 말하기','실시간 자막을 켜고 English 등 번역 언어·글자 크기·위치·배경색 바꾸기'],
+ ['런처 · ChromeOS 정보','런처(○)에서 수업 도구 앱 찾기, 설정 › ChromeOS 정보에서 버전·관리 도메인 확인','학생 디벗에서도 런처 › 설정 › ChromeOS 정보로 똑같이 확인'],
 ];
 function Landing(){
  const E=[
@@ -1598,15 +1674,17 @@ function Landing(){
   <a class="adm-entry" href="admin.html"><span class="ae-ic"><${Ic} n="gear"/></span><span><b>관리자로 입장 — 관리 콘솔 체험</b><small>실제 관리 콘솔과 같은 화면에서 조직 단위를 고르고 수업 도구 모드·네트워크를 저장해 봐요. 빨간 글씨가 왜·어떻게 설정하는지 옆에서 알려줘요!!</small></span><span class="go">관리 콘솔 열기 →</span></a>
   <section class="feat"><h3 class="hic"><${Ic} n="grid"/>체험할 수 있는 기능</h3>
    <div class="feat-wrap"><table><thead><tr><th scope="col">기능</th><th scope="col">교사 크롬북에서</th><th scope="col">학생 디벗에서</th></tr></thead>
-   <tbody>${FEATS.map(([a,b,c],i)=>html`<tr><th scope="row"><span class="fi"><${Ic} n=${['playcircle','lock','book','eye','subtitles'][i]}/></span>${a}</th><td>${b}</td><td>${c}</td></tr>`)}</tbody></table></div></section>
+   <tbody>${FEATS.map(([a,b,c],i)=>html`<tr><th scope="row"><span class="fi"><${Ic} n=${['playcircle','lock','book','eye','subtitles','gear'][i]}/></span>${a}</th><td>${b}</td><td>${c}</td></tr>`)}</tbody></table></div></section>
   <section class="pre"><h3 class="hic"><${Ic} n="check"/>연결 전 확인 사항</h3><p class="mis-lead">실제 수업 도구는 아래 조건이 모두 맞아야 연결돼요. 실습 전에 하나씩 확인해 봐요!!</p>
    <div class="pre-grid">
     <article class="pc"><b><${Ic} n="teacher"/>선생님이 직접 확인해요</b><ul>
-     <li>교사 계정에 <strong>Education Plus</strong> 또는 <strong>Teaching and Learning</strong> 라이선스가 배정돼 있어요</li>
+     <li>교사 계정에 <strong>Education Plus</strong> 또는 <strong>Teaching and Learning</strong> 라이선스가 배정돼 있어요 (학생은 불필요)</li>
+     <li>기기에는 <strong>CEU(Chrome Education Upgrade)</strong> 라이선스가 있어요 — 디벗은 기본으로 들어 있어요</li>
      <li>교사 크롬북과 학생 디벗 모두 <strong>senedu.kr(서울시교육청) 계정으로 등록·관리되는 기기</strong>예요 — 다른 도메인에 등록됐거나 등록 안 된 크롬북은 불가!!</li>
      <li>교사·학생 계정도 모두 <strong>senedu.kr</strong>이에요 (계정과 기기가 같은 도메인)</li>
-     <li><strong>ChromeOS 137 이상</strong>이에요 (설정 › ChromeOS 정보에서 확인)</li>
-     <li>런처에 <strong>수업 도구</strong> 앱이 보여요</li>
+     <li><strong>ChromeOS 137 이상</strong>이에요 — 런처(○) › 설정 › <strong>ChromeOS 정보</strong>에서 버전과 "senedu.kr에서 관리합니다" 문구를 확인해요 (체험 사이트 런처에서도 똑같이 볼 수 있어요)</li>
+     <li>런처(○)나 선반에 보라색 <strong>수업 도구</strong> 앱이 보여요</li>
+     <li>클래스룸 출석부로 학생을 불러오려면 <strong>클래스룸 수업을 먼저 만들고 학생을 초대</strong>해 두어요 (없으면 참여 코드로)</li>
      <li>교사와 학생이 <strong>학교 관리 Wi-Fi</strong>에 연결돼 있어요</li>
     </ul></article>
     <article class="pc"><b><${Ic} n="gear"/>학교 관리자에게 확인해요</b><ul>
@@ -1614,6 +1692,7 @@ function Landing(){
      <li>기기 › Chrome › 설정 › 콘텐츠 › 수업 도구 › <strong>수업 도구 모드</strong>가 교사는 교사 모드, 학생은 학생 모드예요</li>
      <li><strong>허용된 네트워크</strong> 기본값은 ‘관리 네트워크에서만 허용’이에요</li>
      <li>화면 보기, 실시간 자막, 클래스룸 통합은 기본으로 허용돼 있어요</li>
+     <li>세션을 시작할 때 <strong>세션 세부정보</strong>에서 활성화 시간(길이)과 학생 뷰(탐색·집중·잠금)를 정해요 — 체험에서 그대로 해 봐요</li>
     </ul></article>
     <article class="pc"><b><${Ic} n="wifi"/>연결이 안 될 때 살펴봐요</b><ul>
      <li>수업 도구 앱이 없어요 → 기기가 senedu 관리 기기인지(설정 › ChromeOS 정보 › "관리 대상"), 라이선스, 수업 도구 모드 순서로 확인</li>
