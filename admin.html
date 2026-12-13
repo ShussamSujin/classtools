@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>관리 콘솔 체험 — 클래스 툴즈 체험 교실</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Roboto:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4e3c3;--ink:#111;--ink2:#4a4338;--red:#d32f2f;--blue:#1a73e8;--gray:#5f6368;--line:#dadce0;--teal:#1e7f7a;--must:#e9b44c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gowun Dodum",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 20px 60px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{margin:0;font-size:26px}
+.top h1 em{font-style:normal;color:var(--teal)}
+.back{margin-left:auto;border:2px solid #111;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;box-shadow:3px 3px 0 #111;text-decoration:none;color:#111}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;border:2px solid #111;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:3px 3px 0 #111}
+.toggle input{accent-color:var(--red);width:18px;height:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:960px){.layout{grid-template-columns:1fr}}
+/* 관리 콘솔 프레임 */
+.console{background:#fff;border:2px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;overflow:hidden;position:relative;min-height:620px;font-family:Roboto,"Noto Sans KR","Google Sans",Arial,sans-serif;letter-spacing:.01em}
+.console button,.console input{font-family:inherit}
+.logo,.ou h3,.home h2,.dbox .dh{font-family:"Google Sans",Roboto,"Noto Sans KR",sans-serif}
+.abar{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);height:56px}
+.ham{width:36px;height:36px;border:0;background:none;cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.ham:hover{background:#f1f3f4}
+.ham span{display:block;width:18px;height:2px;background:#3c4043;box-shadow:0 -6px 0 #3c4043,0 6px 0 #3c4043}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:#3c4043}
+.logo i{width:22px;height:22px;border-radius:6px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc04 0 75%,#ea4335 0);display:inline-block;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.search{flex:1;max-width:420px;height:40px;border-radius:8px;background:#f1f3f4;display:flex;align-items:center;padding:0 14px;color:#5f6368;font-size:14px;gap:10px}
+.avatar{margin-left:auto;width:32px;height:32px;border-radius:50%;background:#a3401f;color:#fff;display:grid;place-items:center;font-size:12px}
+.crumb{padding:10px 18px;font-size:13px;color:#5f6368;border-bottom:1px solid var(--line)}
+.crumb b{color:#202124;font-weight:500}
+.crumb span{margin:0 4px}
+.body{position:relative}
+/* 왼쪽 드로어 */
+.drawer{position:absolute;left:0;top:0;bottom:0;width:260px;background:#fff;border-right:1px solid var(--line);box-shadow:4px 0 12px rgba(0,0,0,.08);transform:translateX(-100%);transition:transform .2s;z-index:5;overflow:auto;padding:8px 0}
+.drawer.open{transform:none}
+.nav{display:block;width:100%;border:0;background:none;text-align:left;padding:10px 20px;font:inherit;font-size:14px;color:#3c4043;cursor:pointer;display:flex;align-items:center;gap:12px}
+.nav:hover{background:#f1f3f4}
+.nav.sel{background:#e8f0fe;color:#1967d2}
+.nav .ic{width:20px;height:20px;border-radius:5px;background:#9aa0a6;flex:none;opacity:.6}
+.nav .chev{margin-left:auto;font-size:12px;color:#5f6368}
+.sub{padding-left:52px}
+.sub2{padding-left:72px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:4;display:none}
+.scrim.on{display:block}
+.tip{position:absolute;z-index:7;background:#fff6f6;border:2px dashed var(--red);color:var(--red);font-family:"Gowun Dodum",sans-serif;font-weight:700;font-size:13px;border-radius:10px;padding:8px 10px;max-width:260px;display:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.tip.on{display:block}
+.tip::before{content:"◀";position:absolute;left:-15px;top:6px;font-size:13px}
+/* 화면들 */
+.screen{display:none;padding:18px 22px 26px}
+.screen.on{display:block}
+.home h2{font-weight:400;font-size:22px;color:#202124;margin:4px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.hc{border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px;color:#3c4043;display:flex;gap:10px;align-items:center;cursor:pointer;background:#fff}
+.hc:hover{background:#f8f9fa}
+.hc .ic{width:28px;height:28px;border-radius:6px;background:#9aa0a6;opacity:.5;flex:none}
+.hc.hl{border-color:#1a73e8;box-shadow:0 0 0 2px #d2e3fc}
+/* 설정 목록 */
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);font-size:14px;color:#5f6368;padding:0 4px;margin-bottom:10px}
+.tabs b{color:#1a73e8;font-weight:500;border-bottom:3px solid #1a73e8;padding:10px 0}
+.tabs span{padding:10px 0}
+.sect{margin:14px 0 6px;display:flex;align-items:center;gap:8px;font-size:15px;color:#202124}
+.sect i{width:20px;height:20px;border-radius:5px;background:#7b3ad6;display:inline-block}
+table.st{width:100%;border-collapse:collapse;font-size:13.5px}
+table.st th{text-align:left;color:#5f6368;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.st td{padding:9px 10px;border-bottom:1px solid var(--line);color:#3c4043;vertical-align:top}
+table.st tr.row{cursor:pointer}
+table.st tr.row:hover td{background:#f8f9fa}
+table.st tr.hl td{background:#e8f0fe}
+.inh{color:#5f6368}
+/* 수업 도구 설정 */
+.ct{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ou{border-right:1px solid var(--line);padding:14px 12px}
+.ou h3{font-weight:400;font-size:20px;margin:4px 8px 16px;color:#202124}
+.ou .lbl{font-size:13px;color:#5f6368;margin:0 8px 10px;display:flex;justify-content:space-between}
+.ou .srch{border:0;border-bottom:1px solid #9aa0a6;margin:0 8px 10px;font-size:13px;color:#9aa0a6;padding:4px 0}
+.tree button{display:block;width:100%;border:0;background:none;text-align:left;font:inherit;font-size:13.5px;padding:7px 8px;border-radius:4px;color:#5f6368;cursor:pointer}
+.tree button.l1{padding-left:28px}.tree button.l2{padding-left:48px;color:#202124}.tree button.l3{padding-left:68px;color:#202124}
+.tree button.sel{background:#e8eaed;color:#202124;font-weight:500}
+.tree button:hover{background:#f1f3f4}
+.pane{padding:0}
+.info{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:#3c4043}
+.info h4{margin:0 0 6px;font-weight:500;font-size:15px}
+.info a{color:#1a73e8}
+.rows{padding:6px 18px 0}
+.r{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.r .k{color:#3c4043}
+.r .v{position:relative}
+.fld{margin-bottom:18px;position:relative}
+.fld .t{font-weight:500;color:#202124;margin-bottom:6px}
+.dd{position:relative;display:inline-block;min-width:230px}
+#dd-inh{min-width:200px}
+.dd button.cur{width:100%;border:0;background:none;font:inherit;font-size:13.5px;text-align:left;padding:6px 26px 6px 0;color:#202124;cursor:pointer;border-bottom:1px solid transparent}
+.dd button.cur:hover{background:#f8f9fa}
+.dd button.cur::after{content:"";position:absolute;right:6px;top:13px;border:5px solid transparent;border-top-color:#5f6368}
+.dd .menu{display:none;position:absolute;left:-8px;top:100%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:4px;z-index:3;min-width:100%;padding:6px 0}
+.dd.open .menu{display:block}
+.dd .menu button{display:block;width:100%;border:0;background:none;text-align:left;font:inherit;font-size:13.5px;padding:9px 16px;cursor:pointer;color:#202124;white-space:nowrap}
+.dd .menu button small{display:block;white-space:normal;font-family:"Gowun Dodum",sans-serif;color:var(--red);font-size:12px;line-height:1.45;max-width:300px;margin-top:2px;font-weight:700}
+.dd .menu button em{font-style:normal;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;font-family:"Gowun Dodum",sans-serif}
+.dd .menu button em.g{background:#5f6368}
+body.nonote .dd .menu small,body.nonote .dd .menu em{display:none}
+.dd .menu{min-width:280px}
+.dd .menu button:hover{background:#f1f3f4}
+.dd .menu button.on{background:#e8eaed}
+.hint{font-size:12px;color:#5f6368;margin-top:4px}
+.okmark{display:none;align-items:center;gap:6px;margin-left:12px;vertical-align:middle;font-family:"Gowun Dodum",sans-serif;font-weight:700;color:#1b8a3a;font-size:13.5px}
+.okmark i{font-style:normal;width:26px;height:26px;border-radius:50%;border:3px solid #1b8a3a;color:#1b8a3a;display:grid;place-items:center;font-weight:900;font-size:15px;background:#e6f6ea}
+.okmark.on{display:inline-flex}
+.fld .t{display:flex;align-items:center}
+.bigok{display:none;margin:0 18px 12px;padding:12px 16px;border:3px solid #1b8a3a;background:#e6f6ea;border-radius:12px;color:#1b8a3a;font-family:"Gowun Dodum",sans-serif;font-weight:700;font-size:16px;align-items:center;gap:12px}
+.bigok i{font-style:normal;width:40px;height:40px;border-radius:50%;border:4px solid #1b8a3a;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none}
+.bigok.on{display:flex}
+.hint a{color:#1a73e8}
+.foot{display:flex;gap:18px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.save{border:0;border-radius:4px;padding:9px 22px;font:inherit;font-size:14px;background:#1a73e8;color:#fff;cursor:pointer}
+.save:disabled{background:#e8eaed;color:#9aa0a6;cursor:default}
+.cancel{border:0;background:none;font:inherit;font-size:14px;color:#3c4043;cursor:pointer;padding:9px 6px}
+.dis{opacity:.55;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#202124;color:#fff;padding:10px 18px;border-radius:6px;font-size:13.5px;z-index:9;display:none}
+.toast.on{display:block}
+/* 경고 대화상자 */
+.dlg{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center;z-index:8}
+.dlg.on{display:grid}
+.dbox{width:330px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.dbox .dh{background:#1a73e8;color:#fff;padding:14px 20px;font-size:17px}
+.dbox .db{padding:18px 20px;font-size:14px;color:#3c4043}
+.dbox .df{display:flex;justify-content:flex-end;gap:16px;padding:0 20px 16px}
+.dbox .df button{border:0;background:none;font:inherit;font-size:14px;cursor:pointer;color:#3c4043;padding:6px 8px}
+.dbox .df button.b{color:#1a73e8}
+/* 빨간 설명 말풍선 */
+.note{color:var(--red);font-family:"Gowun Dodum",sans-serif;font-size:13.5px;line-height:1.5;font-weight:700;position:relative;background:#fff6f6;border:2px dashed var(--red);border-radius:10px;padding:8px 10px;margin:6px 0 0;max-width:420px}
+.note b{display:block;font-size:12px;letter-spacing:.02em;margin-bottom:2px}
+.note.left::before{content:"◀";position:absolute;left:-16px;top:8px;color:var(--red);font-size:14px}
+.note.up::before{content:"▲";position:absolute;left:14px;top:-16px;color:var(--red);font-size:13px}
+.note.side{position:absolute;left:calc(100% + 18px);top:0;width:230px}
+.note.side::before{content:"◀";position:absolute;left:-16px;top:8px;color:var(--red);font-size:14px}
+@media(max-width:1100px){.note.side{position:static;width:auto;max-width:420px}.note.side::before{content:"▲";left:14px;top:-16px}}
+body.nonote .note{display:none}
+.pin{position:absolute;z-index:6;pointer-events:none}
+/* 오른쪽 미션 패널 */
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:2px solid #111;border-radius:16px;box-shadow:5px 5px 0 #111;padding:14px 16px}
+.card h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+.card h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#a3401f;color:#fff;display:grid;place-items:center;font-size:13px}
+.card ol{margin:0;padding-left:1.2em;font-size:14px;line-height:1.75}
+.card ol li.done{color:#1e7f7a;text-decoration:line-through}
+.card ol li.done::marker{content:"✔ "}
+.card p{margin:8px 0 0;font-size:13.5px;color:var(--ink2)}
+.card.why{border-color:var(--red)}
+.card.why h3{color:var(--red)}
+.card.why h3 i{background:var(--red)}
+.card.why p{color:var(--red);font-weight:700;margin:4px 0}
+.card.ok{background:#cfe9e6}
+.launcher{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.app{aspect-ratio:1;border-radius:12px;background:#fff;border:2px solid #111;display:grid;place-items:center;font-size:11px;text-align:center;padding:4px}
+.app.ct{background:#e8f0fe;border-color:#1a73e8;color:#1a73e8;font-weight:700}
+.app.ghost{opacity:.3;border-style:dashed}
+.copy{margin-top:30px;font-size:13px;color:var(--ink2);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <h1>관리 콘솔 <em>체험</em> — 수업 도구 켜기</h1>
+  <label class="toggle"><input type="checkbox" id="noteToggle" checked> 빨간 설명 보기</label>
+  <a class="back" href="index.html">← 체험 교실로</a>
+ </div>
+
+ <div class="layout">
+  <div class="console" id="console">
+   <div class="abar">
+    <button class="ham" id="ham" aria-label="메뉴"><span></span></button>
+    <div class="logo"><i></i>Admin</div>
+    <div class="search">🔍 사용자, 그룹, 설정 또는 기기 검색</div>
+    <div class="avatar">학교</div>
+   </div>
+   <div class="crumb" id="crumb">홈</div>
+   <div class="body">
+    <div class="scrim" id="scrim"></div><div class="tip" id="tip"></div>
+    <nav class="drawer" id="drawer">
+     <button class="nav" data-go="home"><span class="ic"></span>홈</button>
+     <button class="nav"><span class="ic"></span>대시보드</button>
+     <button class="nav"><span class="ic"></span>디렉터리<span class="chev">▸</span></button>
+     <button class="nav sel" id="navDev"><span class="ic"></span>기기<span class="chev">▾</span></button>
+     <button class="nav sub">개요</button>
+     <button class="nav sub" id="navChrome">Chrome<span class="chev">▾</span></button>
+     <button class="nav sub2" data-go="settings">설정</button>
+     <button class="nav sub2">앱 및 확장 프로그램</button>
+     <button class="nav sub2">기기</button>
+     <button class="nav sub">모바일 및 엔드포인트</button>
+     <button class="nav"><span class="ic"></span>앱<span class="chev">▸</span></button>
+     <button class="nav"><span class="ic"></span>보안<span class="chev">▸</span></button>
+     <button class="nav"><span class="ic"></span>보고<span class="chev">▸</span></button>
+     <button class="nav"><span class="ic"></span>계정<span class="chev">▸</span></button>
+    </nav>
+
+    <!-- 홈 -->
+    <section class="screen home on" id="s-home">
+     <h2>안녕하세요, 학교 관리자님</h2>
+     <div class="cards">
+      <div class="hc"><span class="ic"></span>사용자</div>
+      <div class="hc"><span class="ic"></span>그룹</div>
+      <div class="hc"><span class="ic"></span>조직 단위</div>
+      <div class="hc hl" data-go="settings"><span class="ic"></span>기기 › Chrome › 설정</div>
+      <div class="hc"><span class="ic"></span>앱</div>
+      <div class="hc"><span class="ic"></span>보고</div>
+     </div>
+     <div class="note up"><b>왜 여기서 시작하나요?</b>수업 도구는 "기기 정책"이에요. 왼쪽 위 ☰ 메뉴 › 기기 › Chrome › 설정으로 가야 나와요. (위 파란 카드를 눌러도 돼요)</div>
+    </section>
+
+    <!-- Chrome 설정 목록 -->
+    <section class="screen" id="s-settings">
+     <div class="tabs"><b>사용자 및 브라우저 설정</b><span>기기 설정</span><span>관리 게스트 세션 설정</span></div>
+     <div class="note up"><b>이렇게 찾아요</b>탭은 <u>사용자 및 브라우저 설정</u> 그대로 두고, 아래로 내려 <u>콘텐츠</u> 묶음 안의 <u>수업 도구</u> 행을 눌러요. 위 검색창에 "수업 도구"를 쳐도 돼요.</div>
+     <div class="sect"><i></i>로그인 설정</div>
+     <table class="st"><tr><th>설정</th><th>구성</th><th>상속</th></tr>
+      <tr><td>로그인 제한</td><td>모든 사용자가 로그인할 수 있도록 허용</td><td class="inh">Google 기본값</td></tr>
+      <tr><td>게스트 모드</td><td>게스트 모드 허용</td><td class="inh">Google 기본값</td></tr></table>
+     <div class="sect"><i></i>콘텐츠</div>
+     <table class="st"><tr><th>설정</th><th>구성</th><th>상속</th></tr>
+      <tr><td>안전 검색 및 제한 모드</td><td>하위 설정 3개</td><td class="inh">Google 기본값</td></tr>
+      <tr><td>스크린샷</td><td>스크린샷 사용 설정</td><td class="inh">Google 기본값</td></tr>
+      <tr class="row hl" data-go="classtools"><td>수업 도구</td><td id="ctSummary">수업 도구 사용 중지</td><td class="inh">Google 기본값</td></tr>
+      <tr><td>보호된 콘텐츠 재생</td><td>사이트에서 보호된 콘텐츠 식별자를 사용하도록 허용</td><td class="inh">Google 기본값</td></tr></table>
+     <div class="sect"><i></i>인쇄</div>
+     <table class="st"><tr><td>인쇄</td><td>인쇄 사용 설정</td><td class="inh">Google 기본값</td></tr></table>
+    </section>
+
+    <!-- 수업 도구 설정 -->
+    <section class="screen" id="s-ct">
+     <div class="ct">
+      <div class="ou">
+       <h3>수업 도구</h3>
+       <div class="lbl">조직 단위 <span>⌃</span></div>
+       <div class="srch">조직 단위 검색</div>
+       <div class="tree" id="tree">
+        <button data-ou="sen">▾ 서울특별시교육청</button>
+        <button class="l1" data-ou="mid">▾ 중학교</button>
+        <button class="l2 sel" data-ou="school">▾ ○○중학교</button>
+        <button class="l3" data-ou="teacher">교사</button>
+                <button class="l3" data-ou="student">학생</button>
+       </div>
+       <div class="note up"><b>왜 조직을 나누나요?</b>같은 설정을 교사에게는 "교사 모드", 학생에게는 "학생 모드"로 다르게 줘야 해요. 그래서 학교 아래에 <u>교사</u> 조직과 <u>학생</u> 조직이 따로 있어야 해요. 먼저 <u>교사</u>를 눌러 보세요!!</div>
+      </div>
+      <div class="pane">
+       <div class="info"><h4>설정 정보</h4>학생 및 교사를 위한 수업 도구 설정을 구성합니다. 교육 기관을 대상으로 수업 도구를 구성하는 방법을 자세히 알아보려면 <a>수업 도구 설정하기</a>를 참고하세요.<br><b>참고:</b> 수업 도구를 사용하려면 교사에게 <b>Google Workspace for Education Plus</b> 또는 <b>Teaching and Learning Add-on</b> 라이선스가 할당되어 있어야 합니다.</div>
+       <div class="rows">
+        <div class="r"><div class="k">상속</div><div class="v"><div class="dd" id="dd-inh"><button class="cur" id="inherit">Google 기본값에서 상속됨</button><div class="menu"><button data-v="inherit">상위 조직에서 상속<small>위 조직(○○중학교 → Google 기본값)의 값을 그대로 따라요. 이 조직만의 값은 지워져요.</small></button><button data-v="local">로컬 단위로 적용<small>이 조직만의 값을 써요. 아래 값을 바꾸면 자동으로 이게 돼요.</small></button></div></div>
+         <div class="note left" id="n-inh"><b>이건 자동이에요</b>아래 값을 하나라도 바꾸면 "로컬 단위로 적용됨"으로 저절로 바뀌어요. 이 조직만의 설정이 된다는 뜻이에요.</div></div></div>
+        <div class="r"><div class="k">구성</div><div class="v" id="cfg">
+         <div class="fld"><div class="t">수업 도구 모드<span class="okmark" id="ok-mode"><i>O</i><span id="ok-mode-t"></span></span></div>
+          <div class="dd" id="dd-mode"><button class="cur" id="cur-mode">수업 도구 사용 중지</button>
+           <div class="menu"><button data-v="off">수업 도구 사용 중지<em class="g">기본값</em><small>교사도 학생도 수업 도구를 못 써요. 런처에 앱이 안 보여요.</small></button><button data-v="teacher">교사 모드<em>교사 조직에</em><small>세션을 시작하고 학생을 추가해요. 옵션 4개가 더 나와요.</small></button><button data-v="student">학생 모드<em>학생 조직에</em><small>세션에 참여만 해요. 직접 시작은 못 해요.</small></button></div></div>
+          <div class="note left" id="n-mode"><b>이렇게 설정해요</b><span id="n-mode-txt">기본값은 "사용 중지"예요. 교사 조직에서는 <u>교사 모드</u>, 학생 조직에서는 <u>학생 모드</u>를 골라요. 교사 모드만 세션을 시작할 수 있고, 학생 모드는 참여만 할 수 있어요.</span></div>
+         </div>
+         <div id="opts">
+         <div class="fld"><div class="t">허용된 네트워크<span class="okmark" id="ok-net"><i>O</i>모든 네트워크, 맞아요!!</span></div>
+          <div class="dd" id="dd-net"><button class="cur" id="cur-net">관리 네트워크에서만 허용</button>
+           <div class="menu"><button data-v="managed">관리 네트워크에서만 허용<em class="g">기본값</em><small>관리 콘솔에 등록된 Wi-Fi에서만 세션이 열려요. 등록 안 된 학교 Wi-Fi면 "연결 안 됨".</small></button><button data-v="all">모든 네트워크에서 허용<em>이걸로!!</em><small>어느 Wi-Fi에서든 돼요. 연수장·교실 어디서나 연결돼요.</small></button></div></div>
+          <div class="note left" id="n-net"><b>왜 "모든 네트워크"인가요?</b>기본값 "관리 네트워크에서만"은 관리 콘솔에 등록된 Wi-Fi에서만 세션이 열려요. 학교 Wi-Fi가 등록돼 있지 않으면 "연결이 안 돼요"가 돼요. 그래서 <u>모든 네트워크에서 허용</u>으로!!</div>
+         </div>
+         <div class="tOnly">
+         <div class="fld"><div class="t">실시간 자막 및 스크립트 작성</div>
+          <div class="dd" id="dd-cap"><button class="cur" id="cur-cap">사용자가 수업에 자막 추가 및 번역 허용 가능</button>
+           <div class="menu"><button data-v="on">사용자가 수업에 자막 추가 및 번역 허용 가능<em>그대로</em><small>선생님 말이 학생 화면에 자막으로. 학생은 자기 언어로 번역도 돼요.</small></button><button data-v="off">실시간 자막 및 번역 사용 중지<small>선생님 화면에서 자막 메뉴가 사라져요.</small></button></div></div>
+          <div class="note left"><b>그대로 두세요</b>기본값이 "허용"이에요. "사용 중지"로 바꾸면 선생님 화면에서 자막 메뉴가 사라져요.</div>
+         </div>
+         <div class="fld"><div class="t">화면을 보는 중</div>
+          <div class="dd" id="dd-view"><button class="cur" id="cur-view">사용자가 학생의 화면을 볼 수 있음</button>
+           <div class="menu"><button data-v="on">사용자가 학생의 화면을 볼 수 있음<em>그대로</em><small>교사 화면에 "화면 보기" 버튼이 생겨요. 학생에게는 "선생님이 보는 중" 알림이 떠요.</small></button><button data-v="off">학생의 화면 보기 사용 중지<small>학교 방침상 막을 때만. 버튼이 아예 안 보여요.</small></button></div></div>
+          <div class="hint">ChromeOS M137에서는 학생의 화면을 보려면 <a>Chrome 원격 데스크톱</a> 액세스 권한이 있어야 합니다.</div>
+          <div class="note left"><b>그대로 두세요 + 하나 더</b>"볼 수 있음"이 기본이에요. 다만 학교망에서 remotedesktop.google.com 이 막혀 있으면 버튼은 있어도 화면이 안 떠요. 네트워크 담당자에게 확인!!</div>
+         </div>
+         <div class="fld"><div class="t">Google 클래스룸 통합</div>
+          <div class="dd" id="dd-cls"><button class="cur" id="cur-cls">사용자가 Google 클래스룸 출석부와 연결 가능</button>
+           <div class="menu"><button data-v="on">사용자가 Google 클래스룸 출석부와 연결 가능<em>그대로</em><small>세션 시작할 때 클래스룸 수업을 골라 학생을 한 번에 불러와요.</small></button><button data-v="off">Google 클래스룸 통합 사용 중지<small>학생을 매번 이름으로 하나씩 골라야 해요.</small></button></div></div>
+          <div class="note left"><b>그대로 두세요</b>켜 두면 세션 시작할 때 클래스룸 수업 출석부에서 학생을 한 번에 불러올 수 있어요.</div>
+         </div>
+         </div>
+         </div>
+        </div></div>
+       </div>
+       <div class="bigok" id="bigok"><i>O</i><span id="bigok-t"></span></div>
+       <div class="foot"><button class="save" id="save" disabled>저장</button><button class="cancel" id="cancel">취소</button>
+        <div class="note left" id="n-save"><b>꼭 눌러요!!</b>값을 바꾸면 저장 버튼이 파랗게 돼요. 안 누르고 다른 조직을 누르면 경고가 뜨고, 저장 안 한 값은 사라져요.</div></div>
+      </div>
+     </div>
+    </section>
+
+    <div class="dlg" id="dlg"><div class="dbox"><div class="dh">경고</div><div class="db">변경사항을 저장하지 않았습니다. 그대로 종료하시겠습니까?</div>
+     <div class="df"><button id="dlgStay">계속 수정</button><button class="b" id="dlgDrop">변경사항 취소</button></div></div></div>
+    <div class="toast" id="toast">설정이 저장되었습니다. 적용되기까지 최대 24시간이 걸릴 수 있습니다.</div>
+   </div>
+  </div>
+
+  <aside class="side">
+   <div class="card why"><h3><i>!</i>왜 이걸 해야 하나요?</h3>
+    <p>먼저!! 학교 크롬북이 senedu.kr(서울시교육청) 계정으로 등록·관리되는 기기여야 해요. 다른 도메인에 등록된 크롬북이나 등록 안 된 개인 노트북은 아무리 설정해도 안 돼요.</p>
+    <p>수업 도구는 기본값이 "사용 중지"예요. 관리 콘솔에서 켜 주기 전에는 선생님 크롬북 런처에 앱이 아예 안 보여요.</p>
+    <p>교사는 세션을 "시작"해야 하고 학생은 "참여"만 해야 하니, 교사 조직과 학생 조직에 서로 다른 모드를 줘요.</p>
+    <p>네트워크를 "모든 네트워크"로 열어 두지 않으면 등록되지 않은 Wi-Fi에서 "연결이 안 돼요"가 돼요.</p></div>
+   <div class="card"><h3><i>1</i>미션</h3>
+    <ol id="mission">
+     <li data-m="nav">☰ 기기 › Chrome › 설정에서 <b>수업 도구</b> 열기</li>
+     <li data-m="t-mode">교사 조직 → <b>교사 모드</b></li>
+     <li data-m="t-net">교사 조직 → <b>모든 네트워크에서 허용</b></li>
+     <li data-m="t-save">교사 조직 <b>저장</b></li>
+     <li data-m="s-mode">학생 조직 → <b>학생 모드</b></li>
+     <li data-m="s-net">학생 조직 → <b>모든 네트워크에서 허용</b></li>
+     <li data-m="s-save">학생 조직 <b>저장</b></li>
+    </ol>
+    <p>실제 관리 콘솔 화면을 본떴어요. 여기서 바꾸는 건 체험용이라 진짜 설정은 달라지지 않아요.</p></div>
+   <div class="card" id="result"><h3><i>2</i>적용되면?</h3>
+    <p id="resTxt">저장이 끝나면 교사 크롬북·학생 디벗 런처에 <b>수업 도구</b> 앱이 나타나요.</p>
+    <div class="launcher" id="launcher">
+     <div class="app">Chrome</div><div class="app">문서</div><div class="app">클래스룸</div><div class="app ghost" id="appCT">수업 도구</div>
+    </div></div>
+  </aside>
+ </div>
+ <p class="copy">© 2026 Google Certified Trainer & Innovator Sujin Lee</p>
+</div>
+
+<script>
+(function(){
+ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+ const OU_NAME={sen:'서울특별시교육청',mid:'중학교',school:'○○중학교',teacher:'교사',student:'학생'};
+ const CRUMB={sen:'서울특별시교육청',mid:'서울특별시교육청 › 중학교',school:'서울특별시교육청 › 중학교 › ○○중학교',teacher:'서울특별시교육청 › 중학교 › ○○중학교 › 교사',student:'서울특별시교육청 › 중학교 › ○○중학교 › 학생'};
+ const LBL={mode:{off:'수업 도구 사용 중지',teacher:'교사 모드',student:'학생 모드'},net:{managed:'관리 네트워크에서만 허용',all:'모든 네트워크에서 허용'},cap:{on:'사용자가 수업에 자막 추가 및 번역 허용 가능',off:'실시간 자막 및 번역 사용 중지'},view:{on:'사용자가 학생의 화면을 볼 수 있음',off:'학생의 화면 보기 사용 중지'},cls:{on:'사용자가 Google 클래스룸 출석부와 연결 가능',off:'Google 클래스룸 통합 사용 중지'}};
+ const def=()=>({mode:'off',net:'managed',cap:'on',view:'on',cls:'on'});
+ // 저장된 값(조직별). local=false면 상위에서 상속
+ const saved={}; for(const k in OU_NAME) saved[k]={local:false,v:def()};
+ let ou='school', draft=null, dirty=false, pendingOU=null;
+ const done=new Set();
+
+ function go(id){
+  const tp=$('#tip'); if(tp) tp.classList.remove('on');
+  $$('.screen').forEach(s=>s.classList.remove('on'));
+  $('#s-'+(id==='classtools'?'ct':id)).classList.add('on');
+  closeDrawer();
+  if(id==='home') $('#crumb').textContent='홈';
+  if(id==='settings') $('#crumb').innerHTML='Chrome <span>›</span> <b>설정</b>';
+  if(id==='classtools'){ markDone('nav'); render(); }
+ }
+ function openDrawer(){$('#drawer').classList.add('open');$('#scrim').classList.add('on')}
+ function closeDrawer(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');$('#tip').classList.remove('on')}
+ $('#ham').onclick=openDrawer; $('#scrim').onclick=closeDrawer;
+ $$('[data-go]').forEach(el=>el.onclick=()=>go(el.dataset.go));
+ const NAVTIP={"홈": "관리 콘솔 첫 화면이에요. 수업 도구 설정은 여기엔 없어요.", "대시보드": "사용량·보고 요약 화면. 수업 도구 설정은 없어요.", "디렉터리": "사용자·그룹·조직 단위를 만드는 곳. 교사/학생 조직을 \"만들\" 때는 여기(조직 단위)!! 설정은 기기 쪽이에요.", "기기": "맞아요!! 수업 도구는 기기 정책이에요. 아래 Chrome › 설정으로.", "개요": "크롬 기기 현황 요약. 설정은 \"설정\" 메뉴로.", "Chrome": "거의 다 왔어요. 아래 \"설정\"을 눌러요.", "설정": "여기!! 사용자 및 브라우저 설정 › 콘텐츠 › 수업 도구.", "앱 및 확장 프로그램": "앱 설치 정책. 교실 TV 키오스크(선택)만 여기서 해요.", "모바일 및 엔드포인트": "휴대폰·노트북 관리. 수업 도구와 상관없어요.", "앱": "워크스페이스 앱(Gemini 등) 켜고 끄기. 교육청 권한이라 학교에선 안 열려요.", "보안": "비밀번호·2단계 인증. 수업 도구와 상관없어요.", "보고": "감사 로그. 수업 도구와 상관없어요.", "계정": "조직 유형(프로필)은 여기지만 교육청 최고관리자만 보여요."};
+ const HOMETIP={'사용자':'사용자 계정을 만들고 조직 단위로 옮기는 곳. 교사/학생을 각 조직에 넣을 때 써요.','그룹':'메일 그룹. 수업 도구와 상관없어요.','조직 단위':'교사·학생 조직을 "만드는" 곳이에요. 이미 있으면 안 들어가도 돼요.','앱':'워크스페이스 앱 설정. 교육청 권한.','보고':'감사 로그. 상관없어요.'};
+ const ROWTIP={'로그인 제한':'누가 로그인할 수 있는지. 수업 도구와 상관없어요.','게스트 모드':'게스트 로그인 허용. 상관없어요.','안전 검색 및 제한 모드':'유튜브·검색 안전 필터. 학생 조직에 켜 두면 좋지만 수업 도구와는 별개예요.','스크린샷':'학생이 스크린샷을 찍게 할지. 상관없어요.','보호된 콘텐츠 재생':'DRM 영상 재생. 상관없어요.','인쇄':'인쇄 허용. 상관없어요.'};
+ function showTip(el,txt){ const t=$('#tip'); const b=$('#console .body').getBoundingClientRect(), r=el.getBoundingClientRect();
+  t.textContent=txt; t.style.left=Math.min(r.right-b.left+16,b.width-280)+'px'; t.style.top=(r.top-b.top)+'px'; t.classList.add('on'); clearTimeout(showTip.h); showTip.h=setTimeout(()=>t.classList.remove('on'),4200); }
+ $$('.drawer .nav').forEach(b=>{ const k=b.textContent.replace(/[▸▾]/g,'').trim(); if(NAVTIP[k]) b.addEventListener('click',e=>{ if(!b.dataset.go){ e.stopPropagation(); } showTip(b,NAVTIP[k]); }); });
+ $$('#s-home .hc').forEach(b=>{ const k=b.textContent.trim(); if(HOMETIP[k]) b.onclick=()=>showTip(b,HOMETIP[k]); });
+ $$('#s-settings table.st tr').forEach(tr=>{ const k=tr.children[0]&&tr.children[0].textContent.trim(); if(ROWTIP[k]){ tr.classList.add('row'); tr.onclick=()=>showTip(tr,ROWTIP[k]); } });
+ $$('#tree button').forEach(b=>{ const k=b.dataset.ou; const T={sen:'교육청 전체 조직. 학교 관리자는 못 바꿔요.',mid:'중학교 전체. 역시 교육청 권한이에요.',school:'우리 학교 전체. 여기엔 "사용 중지"로 두고, 아래 교사/학생 조직에서 켜요.'}; if(T[k]) b.addEventListener('click',()=>showTip(b,T[k])); });
+
+ function effective(k){ // 상속 계산
+  const chain={sen:[],mid:['sen'],school:['mid','sen'],teacher:['school','mid','sen'],student:['school','mid','sen']};
+  if(saved[k].local) return {v:{...saved[k].v},from:'local'};
+  for(const p of chain[k]) if(saved[p].local) return {v:{...saved[p].v},from:p};
+  return {v:def(),from:'google'};
+ }
+ function selectOU(k){
+  if(dirty){ pendingOU=k; $('#dlg').classList.add('on'); return; }
+  ou=k; draft=null; dirty=false; render();
+ }
+ $$('#tree button').forEach(b=>b.onclick=()=>selectOU(b.dataset.ou));
+ $('#dlgStay').onclick=()=>{$('#dlg').classList.remove('on'); pendingOU=null;};
+ $('#dlgDrop').onclick=()=>{$('#dlg').classList.remove('on'); dirty=false; draft=null; if(pendingOU){ou=pendingOU; pendingOU=null;} render();};
+
+ function cur(){ return draft || effective(ou).v; }
+ function render(){
+  $$('#tree button').forEach(b=>b.classList.toggle('sel',b.dataset.ou===ou));
+  $('#crumb').innerHTML='사용자 및 브라우저 <span>›</span> <b>수업 도구</b> &nbsp;&nbsp;|&nbsp;&nbsp; '+CRUMB[ou].replace(/› ([^›]+)$/,'› <b>$1</b>');
+  const eff=effective(ou), v=cur();
+  const inh = ((draft&&!draft.__inherit)||(saved[ou].local&&!(draft&&draft.__inherit))) ? '로컬 단위로 적용됨 ▾' : (eff.from==='google'?'Google 기본값에서 상속됨 ▾':OU_NAME[eff.from]+'에서 상속됨 ▾');
+  $('#inherit').textContent=inh.replace(' ▾','');
+  for(const f of ['mode','net','cap','view','cls']){ $('#cur-'+f).textContent=LBL[f][v[f]]; $$('#dd-'+f+' .menu button').forEach(b=>b.classList.toggle('on',b.dataset.v===v[f])); }
+  $('#opts').style.display = v.mode==='off' ? 'none':'block';
+  $$('.tOnly').forEach(e=>e.style.display = v.mode==='teacher'?'block':'none');
+  $('#save').disabled=!dirty;
+  // 상황별 빨간 설명
+  const nm=$('#n-mode-txt');
+  if(ou==='teacher') nm.innerHTML = v.mode==='teacher' ? '좋아요!! 교사 조직은 <u>교사 모드</u>. 이제 아래 옵션 4개가 나와요. 네트워크를 고쳐요.' : '지금은 <u>교사</u> 조직이에요. 드롭다운을 열어 <u>교사 모드</u>를 골라요. 교사 모드여야 세션 "시작" 버튼이 생겨요.';
+  else if(ou==='student') nm.innerHTML = v.mode==='student' ? '좋아요!! 학생 조직은 <u>학생 모드</u>. 학생은 참여만 할 수 있어요. 네트워크도 모든 네트워크로!!' : '지금은 <u>학생</u> 조직이에요. <u>학생 모드</u>를 골라요. 교사 모드를 주면 학생이 세션을 열 수 있어서 안 돼요!!';
+  else nm.innerHTML='학교 전체(상위) 조직은 "사용 중지" 그대로 둬도 돼요. 왼쪽에서 <u>교사</u>를 눌러 교사 조직부터 설정해요!!';
+  $('#n-save').style.display = dirty ? '' : 'none';
+  // 초록 O 표시: 조직에 맞게 설정했는지
+  const want = ou==='teacher'?'teacher':ou==='student'?'student':null;
+  const okMode = !!want && v.mode===want, okNet = !!want && v.mode!=='off' && v.net==='all';
+  $('#ok-mode').classList.toggle('on',okMode); $('#ok-mode-t').textContent = want==='teacher'?'교사 조직에 교사 모드, 맞아요!!':'학생 조직에 학생 모드, 맞아요!!';
+  $('#ok-net').classList.toggle('on',okNet);
+  const savedOk = !!want && saved[ou].local && saved[ou].v.mode===want && saved[ou].v.net==='all' && !dirty;
+  $('#bigok').classList.toggle('on', okMode&&okNet);
+  $('#bigok-t').textContent = savedOk ? (want==='teacher'?'교사 조직 설정 완료!! 저장까지 끝났어요. 이제 학생 조직으로.':'학생 조직 설정 완료!! 저장까지 끝났어요. 맞게 설정하셨어요.') : (want==='teacher'?'교사 조직에 맞게 골랐어요. 아래 저장을 누르면 끝!!':'학생 조직에 맞게 골랐어요. 아래 저장을 누르면 끝!!');
+  // 설정 목록 요약
+  const t=effective('teacher').v, s=effective('student').v;
+  $('#ctSummary').textContent = t.mode==='teacher'&&s.mode==='student' ? '하위 조직에서 설정됨 (교사 모드 / 학생 모드)' : '수업 도구 사용 중지';
+  updateResult();
+ }
+ // 드롭다운
+ $$('.dd').forEach(dd=>{ if(dd.id==='dd-inh'){ dd.querySelector('.cur').onclick=e=>{e.stopPropagation(); $$('.dd').forEach(o=>o!==dd&&o.classList.remove('open')); dd.classList.toggle('open');}; dd.querySelectorAll('.menu button').forEach(b=>b.onclick=e=>{e.stopPropagation(); dd.classList.remove('open'); if(b.dataset.v==='inherit'){ draft=null; dirty=saved[ou].local; if(dirty){ draft={...effective(ou).v}; draft.__inherit=true; } } else { if(!draft) draft={...effective(ou).v}; dirty=true; } render();}); return; }
+  dd.querySelector('.cur').onclick=e=>{ e.stopPropagation(); $$('.dd').forEach(o=>o!==dd&&o.classList.remove('open')); dd.classList.toggle('open'); };
+  dd.querySelectorAll('.menu button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const f=dd.id.slice(3); if(!draft) draft={...effective(ou).v}; draft[f]=b.dataset.v; dirty=true; dd.classList.remove('open');
+   if(ou==='teacher'&&f==='mode'&&b.dataset.v==='teacher') markDone('t-mode');
+   if(ou==='teacher'&&f==='net'&&b.dataset.v==='all') markDone('t-net');
+   if(ou==='student'&&f==='mode'&&b.dataset.v==='student') markDone('s-mode');
+   if(ou==='student'&&f==='net'&&b.dataset.v==='all') markDone('s-net');
+   render(); });
+ });
+ document.addEventListener('click',()=>$$('.dd').forEach(o=>o.classList.remove('open')));
+ $('#save').onclick=()=>{ if(!dirty) return; if(draft&&draft.__inherit){ saved[ou]={local:false,v:def()}; } else saved[ou]={local:true,v:{...draft}}; dirty=false; draft=null;
+  if(ou==='teacher'&&saved.teacher.v.mode==='teacher'&&saved.teacher.v.net==='all') markDone('t-save');
+  if(ou==='student'&&saved.student.v.mode==='student'&&saved.student.v.net==='all') markDone('s-save');
+  toast(); render(); };
+ $('#cancel').onclick=()=>{ dirty=false; draft=null; render(); };
+ function toast(){ const t=$('#toast'); t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2600); }
+ function markDone(m){ done.add(m); const li=document.querySelector('#mission li[data-m="'+m+'"]'); if(li) li.classList.add('done'); }
+ function updateResult(){
+  const ok = done.has('t-save')&&done.has('s-save');
+  $('#appCT').classList.toggle('ghost',!ok); $('#result').classList.toggle('ok',ok);
+  if(ok) $('#resTxt').innerHTML='🎉 완료!! 이제 교사 크롬북과 학생 디벗 런처에 <b>수업 도구</b>가 보여요. 적용까지 몇 분 걸릴 수 있고, 학생은 로그아웃 › 로그인하면 빨라요.';
+  else if(done.has('t-save')) $('#resTxt').innerHTML='교사 조직은 끝!! 이제 왼쪽 트리에서 <b>학생</b> 조직을 눌러 학생 모드로 저장해요.';
+ }
+ $('#noteToggle').onchange=e=>document.body.classList.toggle('nonote',!e.target.checked);
+ 
+ render();
+})();
+</script>
+</body>
+</html>
