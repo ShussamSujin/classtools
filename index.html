@@ -413,6 +413,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .shelf .app:hover{background:rgba(255,255,255,.14)}
 .shelf .app .ic{width:26px; height:26px; border-radius:50%; display:grid; place-items:center}
 .shelf .app .ic svg{width:15px; height:15px}
+.shelf .app .ic.ct{border-radius:7px; background:transparent; overflow:hidden; width:27px; height:27px}
+.shelf .app .ic.ct svg{width:27px; height:27px}
+.shelf .app.ctapp:not(.open) .ic.ct{box-shadow:0 0 0 2px #fff6, 0 0 10px #a78bfa}
 .shelf .app.open::after{content:""; position:absolute; bottom:1px; left:50%; width:4px; height:3px; margin-left:-2px; border-radius:2px; background:rgba(255,255,255,.7)}
 .shelf .app.act::after{width:12px; margin-left:-6px; background:#fff}
 .tray{margin-left:auto; display:flex; align-items:center; gap:6px}
@@ -1145,10 +1148,11 @@ const typeLabel=t=>t==='assignment'?'클래스룸 과제':t==='tab'?'탭':'링�
 const FAV={worksheet:['#E8710A','personfill'],quiz:['#E8710A','personfill'],space:['#1A73E8','globe'],video:['#7B5CD6','play'],table:['#188038','grid']};
 const Fav=({r,k,u})=>{ const kind=k||(r&&r.kind), url=u||(r&&r.url)||'', f=FAV[kind]; return html`<span class="fav" style=${{background:f?f[0]:'#5F6B7A'}}>${f?html`<${Ic} n=${f[1]}/>`:(host(url).replace(/^www\./,'')[0]||'?').toUpperCase()}</span>`; };
 const Toasts=({side,hi})=>html`<div class=${'toasts'+(hi?' hi':'')} role="status" aria-live="polite">${S.toasts[side].map(t=>html`<div class="toast" key=${t.id}><span>${t.text}</span>${t.action&&html`<button onClick=${t.action.fn}>${t.action.label}</button>`}</div>`)}</div>`;
+const CTSVG="<svg viewBox='0 0 48 48' aria-hidden='true'><rect width='48' height='48' rx='10' fill='#CFE3FF'/><circle cx='24' cy='24' r='17' fill='#8A4FD3'/><rect x='13' y='15' width='22' height='15' rx='2.5' fill='#fff'/><rect x='16' y='18' width='9' height='2' rx='1' fill='#8A4FD3'/><rect x='16' y='22' width='6' height='2' rx='1' fill='#8A4FD3'/><circle cx='29' cy='23' r='2.4' fill='#8A4FD3'/><path d='M25.5 29.5c0-2 1.6-3.4 3.5-3.4s3.5 1.4 3.5 3.4z' fill='#8A4FD3'/><rect x='22' y='31' width='4' height='3' fill='#fff'/><rect x='18' y='33.5' width='12' height='2' rx='1' fill='#fff'/></svg>";
 function Shelf({apps,extra}){
  return html`<div class="shelf">
   <button class="launch" aria-label="런처" tabindex="-1"><i></i></button>
-  <div class="apps">${apps.map(a=>html`<button class=${'app'+(a.open?' open':'')+(a.act?' act':'')} aria-label=${a.label} title=${a.label} onClick=${a.on}><span class="ic" style=${{background:a.bg,color:a.fg}}><${Ic} n=${a.icon}/></span></button>`)}</div>
+  <div class="apps">${apps.map(a=>html`<button class=${'app'+(a.open?' open':'')+(a.act?' act':'')+(a.ct?' ctapp':'')} aria-label=${a.label} title=${a.label} onClick=${a.on}>${a.ct?html`<span class="ic ct" dangerouslySetInnerHTML=${{__html:CTSVG}}></span>`:html`<span class="ic" style=${{background:a.bg,color:a.fg}}><${Ic} n=${a.icon}/></span>`}</button>`)}</div>
   <div class="tray">${extra}<span class="pill2"><${Ic} n="wifi"/><${Ic} n="batt"/><span>${clock(S.now)}</span></span></div>
  </div>`;
 }
@@ -1291,7 +1295,7 @@ function StudentScreen({mirror}){
  const b=BTABS.find(x=>x.key===m.btab);
  const apps=[
   {label:'브라우저',icon:'globe',bg:'#FFFFFF',fg:'#1A73E8',open:true,act:!ctShown,on:()=>A.meWin('browser')},
-  {label:'수업 도구',icon:'app',bg:'#7B4FD6',fg:'#FFFFFF',open:m.ctOpen,act:ctShown,on:()=>A.meWin('ct')},
+  {label:'수업 도구',ct:true,open:m.ctOpen,act:ctShown,on:()=>A.meWin('ct')},
  ];
  return html`<div class="scr" inert=${mirror?true:undefined}>
   <div class=${'desk'+(focus?' full':'')}>
@@ -1322,7 +1326,7 @@ function VirtualScreen({id}){
     :html`<div class="tabs"><span class="tab" aria-selected="true"><span>${a.title}</span></span></div><div class="omni"><div class="url"><${Ic} n="globe"/><span>${a.url||'검색어 또는 URL 입력'}</span></div></div><div class="page"><${PageMock} kind=${a.kind} title=${a.title} url=${a.url}/></div>`}
    </div>
   </div>
-  ${!focus&&html`<${Shelf} apps=${[{label:'브라우저',icon:'globe',bg:'#FFFFFF',fg:'#1A73E8',open:true,act:!inCT},{label:'수업 도구',icon:'app',bg:'#7B4FD6',fg:'#FFFFFF',open:true,act:inCT}]}/>`}
+  ${!focus&&html`<${Shelf} apps=${[{label:'브라우저',icon:'globe',bg:'#FFFFFF',fg:'#1A73E8',open:true,act:!inCT},{label:'수업 도구',ct:true,open:true,act:inCT}]}/>`}
   ${pz&&html`<${PauseScreen}/>`}
   <${WatchPill} cd=${0}/>
  </div>`;
@@ -1524,7 +1528,7 @@ function TeacherApp(){
 }
 function TeacherScreen(){
  const t=S.t, sess=S.sess, cur=CAT.tab.find(x=>x.key===t.btab)||CAT.tab[0], viewing=!!(S.viewing&&sess);
- const apps=[{label:'브라우저',icon:'globe',bg:'#FFFFFF',fg:'#1A73E8',open:true,act:t.win==='browser'&&!viewing,on:()=>A.tWin('browser')},{label:'수업 도구',icon:'app',bg:'#7B4FD6',fg:'#FFFFFF',open:true,act:t.win==='ct'||viewing,on:()=>A.tWin('ct')}];
+ const apps=[{label:'브라우저',icon:'globe',bg:'#FFFFFF',fg:'#1A73E8',open:true,act:t.win==='browser'&&!viewing,on:()=>A.tWin('browser')},{label:'수업 도구',ct:true,open:true,act:t.win==='ct'||viewing,on:()=>A.tWin('ct')}];
  return html`<div class="scr">
   <div class="desk">
    ${t.win==='ct'?html`<div class="win"><div class="win-t">${ctTitle()}<div class="wb"><button aria-label="최소화" onClick=${()=>A.tWin('browser')}><${Ic} n="minus"/></button><button aria-label="최대화" tabindex="-1"><${Ic} n="square"/></button></div></div><div class="win-b"><${TeacherApp}/></div></div>`
